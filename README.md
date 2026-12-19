@@ -10,7 +10,7 @@ Site estático de arquivo único (`index.html`): HTML + CSS + JavaScript juntos,
 - **Shorts / Reels:** 3 cards verticais 9:16
 - Clique (ou Enter/Espaço) no card: a miniatura vira o player do YouTube **dentro do site**, já tocando (nada redireciona)
 - **Um vídeo por vez:** ao dar play em outro card, o vídeo que estava tocando para e volta para a miniatura (ao voltar nele, recomeça do início)
-- Ícones de contato: Email (mailto), X (nova aba) e Discord (modal com botão "Copiar", fecha com X, clique fora ou Esc)
+- Ícones de contato: Email (abre o app de email; se não houver app, mostra uma janela com o endereço, "Copiar" e "Abrir no Gmail"), X (nova aba) e Discord (modal com botão "Copiar", fecha com X, clique fora ou Esc)
 - Seção "My story"
 - Mobile: vídeos longos em 1 coluna; shorts em 2 colunas (≤ 900px) e 1 coluna (≤ 340px); sem rolagem horizontal
 
@@ -49,7 +49,8 @@ Use uma imagem quadrada, de preferência até ~320×320 px, para o arquivo ficar
 Edite diretamente no HTML: nome/subtítulo (`<header>`), título e parágrafos em `<section class="about">`.
 
 ### Contatos
-- Email: `href="mailto:..."` (abre o app de email do visitante)
+- Email: troque o endereço em 3 lugares do `index.html`: o `href="mailto:..."` do ícone, o texto `luanggomes.ve@gmail.com` dentro do JavaScript (função `open`) e o `to=...` do link do botão `gmailBtn`.
+  - O `mailto:` abre o app de email do visitante. Em computadores sem app de email configurado ele não faz nada, por isso o site mostra, após ~1 segundo, a janela com o endereço, o botão "Copiar" e o botão "Abrir no Gmail".
 - X: `href="https://x.com/..."`
 - Discord: texto dentro de `<div class="user" id="discordUser">`
 
